@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* ─── DESIGN TOKENS ─────────────────────────────────────────────────────────
+   Editorial print-studio: warm paper, deep ink, a single confident vermilion. */
+@theme {
+  --color-paper: #f3efe5;
+  --color-paper-deep: #ebe5d6;
+  --color-panel: #fbfaf4;
+  --color-ink: #1a1813;
+  --color-ink-soft: #5d574a;
+  --color-ink-faint: #8c8576;
+  --color-line: #ddd5c2;
+  --color-line-strong: #c8bfa7;
+  --color-accent: #d23a1f;
+  --color-accent-deep: #a82c14;
+  --color-accent-wash: #f6e2d8;
+  --color-pine: #2f4a40;
+  --color-pine-wash: #dfe7df;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius: 0.5rem;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Always reserve the vertical scrollbar so it can't appear/disappear in a
+     feedback loop at certain viewport sizes (the "twitching/blinking" some
+     browsers — notably Firefox in full screen — show when content sits right at
+     the 100vh boundary). */
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* faint paper grain */
+  background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(26, 24, 19, 0.035) 1px,
+      transparent 0
+    );
+  background-size: 4px 4px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* refined scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 99px;
+  border: 2px solid var(--color-paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-faint);
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  /* small uppercase label, the "studio stamp" motif */
+  .label {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--color-ink-faint);
+  }
+  .card {
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+  }
+  .hairline {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* page-load stagger */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* gentle fade + slide-in from the left, for the collapsible sidebar content */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.fade-in {
+  animation: fade-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}

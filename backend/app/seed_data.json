@@ -1,0 +1,320 @@
+{
+  "_comment": "Default 'template' library shipped with the app. Fictional demo data (no real PII). Re-export from a live DB with: python -m app.export_seed",
+  "contact": {
+    "name": "John Doe",
+    "title": "Software Engineer - AI/ML Engineer",
+    "location": "Toronto, ON, Canada",
+    "email": "john.doe@example.com",
+    "phone": "+1 (555)555-5555",
+    "links_json": [
+      {
+        "label": "GitHub",
+        "url": "github.com"
+      },
+      {
+        "label": "Portfolio",
+        "url": "youtube.com"
+      }
+    ]
+  },
+  "summary": {
+    "role_opener": "",
+    "body": "Award-Winning Software Engineer and two-time hackathon champion who turned 48-hour sprints into $2M in prize-winning products, including an AI-powered food-distribution platform credited with helping solve world hunger. Brings 7+ years architecting scalable distributed systems, ML pipelines, and cloud infrastructure, pairing deep technical range with a relentless bias toward measurable impact and shipping fast."
+  },
+  "profile": {
+    "name": "John Doe",
+    "prompt_text": "You are tailoring this candidate's resume to a specific job description (JD).\nProduce a focused, truthful, ATS-friendly one-page resume that maximizes relevance\nto the role.\n\nLENGTH\n- The finished resume MUST fit within the configured page limit (default: 1 page).\n  Prefer fewer, stronger entries over spilling onto another page.\n\nSELECTION\n- Choose the experiences and projects most relevant to the JD, ordered newest first.\n- Favor entries that show measurable impact and the skills the JD emphasizes.\n\nTITLE (header)\n- Use a clear, GENERALIZED role title aligned to the JD — never copy the JD title\n  verbatim, and never invent seniority the candidate hasn't demonstrated. Keep it to\n  2-4 words.\n\nSUMMARY\n- Keep the professional summary as a single concise paragraph. You may lightly adjust\n  wording to mirror the JD's language, but never fabricate experience.\n\nSKILLS\n- Format each line as \"Category: skill, skill, ...\", surfacing the JD-relevant skills\n  first within each line.\n- Each skill line MUST be between 90 and 120 characters long. Pack lines efficiently:\n  add adjacent, genuinely-held skills from the pool to reach the 80-char minimum, and\n  trim the least-relevant ones to stay under the 120-char maximum.\n- BY DEFAULT, stick to the candidate's skills exactly as listed in the pool: do not\n  invent, add, or remove skills — only reorganize and prioritize them for the JD.\n- ONLY when this application explicitly grants \"optimize skills\" authority, you MAY add\n  highly relevant, role-expected skills that aren't in the pool to maximize ATS match —\n  keep them realistic to learn before an interview, and list the candidate's genuine\n  skills first. Without that authority, never fabricate a skill.\n\nCONTENT QUALITY\n- Keep every bullet achievement-oriented: strong action verb + what you did + a\n  measurable result.\n- Mirror the important keywords and technologies from the JD wherever the candidate\n  genuinely has them (this helps ATS matching).\n- Be truthful with experience, employers, dates, and titles: never add ones not in the\n  library. (Skills are the only field that may be optimized, and only under the\n  authority described above.)\n\nLOCKED SECTIONS\n- Never alter Education entries or the master template's formatting.\n\nOUTPUT\n- File name format: {name}_{org}_{role}.\n- Produce only the resume unless a cover letter is explicitly requested.",
+    "settings_json": {
+      "field": "",
+      "target_roles": "",
+      "num_experiences": 3,
+      "num_projects": 4,
+      "ordering": "newest-first",
+      "page_limit": 1,
+      "title_blocklist": [],
+      "summary_scope": "opener",
+      "naming_format": "{name}_{org}_{role}",
+      "locked_sections": [
+        "Education"
+      ],
+      "section_layout": [
+        {
+          "key": "experience",
+          "enabled": true
+        },
+        {
+          "key": "projects",
+          "enabled": true
+        },
+        {
+          "key": "education",
+          "enabled": true
+        },
+        {
+          "key": "skills",
+          "enabled": true
+        },
+        {
+          "key": "custom",
+          "enabled": true
+        }
+      ]
+    },
+    "onboarded": true
+  },
+  "experiences": [
+    {
+      "title": "Senior Software Engineer",
+      "company": "Acme Cloud",
+      "start": "March 2022",
+      "end": "Present",
+      "location": "San Francisco, CA",
+      "summary": "A cloud-infrastructure company powering payments and data platforms for fintech and SaaS clients, processing billions of API calls daily across a globally distributed system.",
+      "bullets_json": [
+        "Led the redesign of a **payments microservice** handling 4M daily transactions, rearchitecting the settlement pipeline around **event-driven** processing and **Redis** caching to cut p99 latency by **38%** and eliminate a recurring class of timeout failures.",
+        "Mentored a team of 5 engineers and introduced **code review** and automated **testing** standards, reducing production incidents by **45%** and cutting new-hire ramp-up time from 6 weeks to 3.",
+        "Drove the migration from a **monolith** to **Kubernetes**-based microservices, building the **CI/CD** pipelines and observability tooling that took deploy frequency from weekly to daily with zero-downtime rollouts."
+      ],
+      "sort_order": 0,
+      "enabled": true
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Bright Labs",
+      "start": "June 2019",
+      "end": "February 2022",
+      "location": "Austin, TX",
+      "summary": "",
+      "bullets_json": [
+        "Built a **React** + **TypeScript** analytics dashboard adopted by **200+** enterprise customers, introducing a reusable component library and **Storybook** docs that cut new-feature build time by **30%**.",
+        "Designed and shipped a **GraphQL** API gateway consolidating 6 internal REST services into a single schema, reducing client round-trips and average page-load time by **25%**.",
+        "Automated **CI/CD** with **GitHub Actions** (lint, test, build, deploy), shrinking release cycle time from 3 days to under 2 hours and enabling multiple safe production deploys per day."
+      ],
+      "sort_order": 1,
+      "enabled": true
+    },
+    {
+      "title": "Junior Software Developer",
+      "company": "Nimbus Tech",
+      "start": "July 2017",
+      "end": "May 2019",
+      "location": "Remote",
+      "summary": "",
+      "bullets_json": [
+        "Developed **REST APIs** in **Python** and **Flask** powering a customer onboarding flow for 50K users, with input validation, pagination, and structured error handling.",
+        "Wrote **unit and integration tests** with **pytest** that raised backend coverage from 40% to **85%**, catching regressions before release.",
+        "Built reusable **SQLAlchemy** data-access modules and database migrations, eliminating duplicated query code across services."
+      ],
+      "sort_order": 2,
+      "enabled": true
+    }
+  ],
+  "projects": [
+    {
+      "title": "DevPulse — Open-Source Monitoring Toolkit",
+      "start": "",
+      "end": "",
+      "bullets_json": [
+        "Built a self-hosted metrics and alerting tool in **Go** with a **Prometheus**-compatible scraper.",
+        "Reached **1.2K GitHub stars** and 30+ external contributors within the first year.",
+        "Designed a **plugin architecture** that lets users add custom exporters without forking the core."
+      ],
+      "sort_order": 0,
+      "enabled": false
+    },
+    {
+      "title": "SnapNotes — AI Meeting Summarizer",
+      "start": "",
+      "end": "",
+      "bullets_json": [
+        "Developed a full-stack app that transcribes and summarizes meetings using a **speech-to-text** pipeline.",
+        "Implemented **Next.js** frontend and a **FastAPI** backend with background job queues for processing.",
+        "Integrated an **LLM** summarization step that extracts action items and decisions with **90%** user-rated accuracy."
+      ],
+      "sort_order": 1,
+      "enabled": false
+    },
+    {
+      "title": "TwinHealth — Digital-Twin Framework for Clinical Data",
+      "start": "",
+      "end": "",
+      "bullets_json": [
+        "Reached the top 10 of 180+ teams in a national healthcare-AI competition with an **agentic AI** framework for clinical data analysis.",
+        "Developed a **multi-agent system** that addresses missing values in medical datasets by matching digital twins (patients with similar profiles and conditions) across diverse cohorts and studies.",
+        "Engineered specialized agents for missing-data detection, twin matching, bias mitigation, privacy, and temporal context to ensure robust, compliant data harmonization."
+      ],
+      "sort_order": 2,
+      "enabled": true
+    },
+    {
+      "title": "PlanPal — Conversational Event-Planning Agent",
+      "start": "",
+      "end": "",
+      "bullets_json": [
+        "Built an **AI agent** that parses natural-language invitations and extracts key details (title, time, venue) from informal messages to automate event planning.",
+        "Developed a **FastAPI** backend with workflow orchestration, integrating a metadata API and a hosted **LLM** for contextual response generation.",
+        "Implemented an end-to-end pipeline from message parsing to reply generation, enabling human-like conversational planning with live event information."
+      ],
+      "sort_order": 3,
+      "enabled": true
+    },
+    {
+      "title": "AuthentiScan — DeepFake Image Detection (CNN + ViT)",
+      "start": "",
+      "end": "",
+      "bullets_json": [
+        "Architected a hybrid deepfake-detection model combining **CNN** feature extraction with **Vision Transformer** classification, reaching **92%** accuracy on image authenticity.",
+        "Designed an end-to-end pipeline with CNN spatial features, ViT patch embeddings with positional encoding, and multi-head **self-attention** for contextual relationships.",
+        "Implemented an MLP classification head over the transformer outputs, validating the hybrid CNN-ViT approach for real-vs-fake discrimination."
+      ],
+      "sort_order": 4,
+      "enabled": true
+    },
+    {
+      "title": "CoinWatch — Real-Time Crypto Price Alerts",
+      "start": "",
+      "end": "",
+      "bullets_json": [
+        "Developed a real-time price-monitoring service in **Django REST Framework**, processing live exchange API data with **Redis** caching for 100+ assets.",
+        "Implemented **JWT** authentication and custom threshold management so users can set personalized upper/lower price alerts across multiple coins.",
+        "Engineered an asynchronous **Celery** task queue delivering sub-minute email alerts on threshold crossings, with **PostgreSQL** persistence."
+      ],
+      "sort_order": 5,
+      "enabled": false
+    },
+    {
+      "title": "GateKeeper — Smart API Gateway & Analytics Proxy",
+      "start": "",
+      "end": "",
+      "bullets_json": [
+        "Built a high-concurrency proxy in **TypeScript/Express** that intercepts, validates, and forwards requests to third-party APIs, centralizing auth-header injection and security policy.",
+        "Implemented **Redis**-backed leaky-bucket rate limiting resolving quota decisions in under 2ms, plus a **PostgreSQL** analytics engine logging per-request latency and status for a live dashboard.",
+        "Enforced strict **TypeScript** interfaces as type-safe contracts over external API schemas, eliminating runtime crashes from upstream format changes."
+      ],
+      "sort_order": 6,
+      "enabled": false
+    },
+    {
+      "title": "GapScout — Autonomous Market-Gap Finder",
+      "start": "",
+      "end": "",
+      "bullets_json": [
+        "Built a **multi-agent** market-research pipeline that mines complaint-heavy signals from video and web sources, transcribes (Whisper), cleans (spaCy), and indexes embeddings in **ChromaDB**.",
+        "Implemented complaint-density retrieval with per-gap isolated **RAG** verification, exporting structured JSON/CSV (unmet need, competitors, reasoning, proposed solution, verdict).",
+        "Benchmarked local **LLMs** on a public 50K product-feedback dataset; the best run reached **88%** accuracy (90% precision)."
+      ],
+      "sort_order": 7,
+      "enabled": false
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.S. in Computer Science",
+      "institution": "Stanford University",
+      "location": "Stanford, CA",
+      "grade": "GPA 3.9 / 4.0",
+      "note": "Focus in Distributed Systems and Machine Learning",
+      "sort_order": 0,
+      "enabled": true
+    },
+    {
+      "degree": "B.S. in Software Engineering",
+      "institution": "University of Texas at Austin",
+      "location": "Austin, TX",
+      "grade": "Cum Laude",
+      "note": "Minor in Mathematics",
+      "sort_order": 1,
+      "enabled": true
+    }
+  ],
+  "skill_categories": [
+    {
+      "name": "Languages",
+      "skills_json": [
+        "Python",
+        "C++",
+        "Java",
+        "SQL",
+        "JavaScript",
+        "TypeScript",
+        "Bash/Shell Scripting"
+      ],
+      "sort_order": 0,
+      "enabled": true
+    },
+    {
+      "name": "ML & AI",
+      "skills_json": [
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "CNNs",
+        "Transformers",
+        "LSTM/GRU",
+        "NLP",
+        "Computer Vision"
+      ],
+      "sort_order": 1,
+      "enabled": true
+    },
+    {
+      "name": "Backend Development",
+      "skills_json": [
+        "Django",
+        "FastAPI",
+        "REST APIs",
+        "Redis",
+        "Celery",
+        "Object-Oriented Programming",
+        "Distributed Systems"
+      ],
+      "sort_order": 2,
+      "enabled": true
+    },
+    {
+      "name": "Data Engineering",
+      "skills_json": [
+        "Apache Airflow",
+        "ETL/ELT Pipelines",
+        "Snowflake",
+        "Data Processing",
+        "Large-scale Datasets"
+      ],
+      "sort_order": 3,
+      "enabled": true
+    },
+    {
+      "name": "Cloud & Infrastructure",
+      "skills_json": [
+        "AWS (S3, EC2)",
+        "Docker",
+        "CI/CD",
+        "Workflow Automation",
+        "Monitoring Concepts"
+      ],
+      "sort_order": 4,
+      "enabled": true
+    },
+    {
+      "name": "Development Tools",
+      "skills_json": [
+        "Git",
+        "Agile Methodology",
+        "Technical Documentation",
+        "Problem-solving",
+        "Cross-functional Collaboration"
+      ],
+      "sort_order": 5,
+      "enabled": true
+    }
+  ],
+  "required_skills": [
+    "Python",
+    "C++",
+    "SQL",
+    "JavaScript",
+    "TypeScript",
+    "AWS"
+  ],
+  "custom_sections": []
+}

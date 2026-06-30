@@ -1,0 +1,42 @@
+# ─── Secrets & data (NEVER commit) ────────────────────────────────────────────
+# The SQLite DB holds stored API keys in the llm_settings table.
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.sqlite
+*.sqlite3
+.secret_key
+
+# Generated application PDFs / working dirs
+**/Applications/
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ─── Node / frontend ──────────────────────────────────────────────────────────
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# ─── Desktop packaging (excluded — this is the web-app-only repo for now) ───────
+# The Tauri desktop shell, its PyInstaller/TinyTeX build pipeline, and the splash
+# screen are kept out of the web-app repo. Remove these lines to re-include them.
+src-tauri/
+packaging/
+loading/
+
+# ─── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+*.swp
+.idea/
+.vscode/

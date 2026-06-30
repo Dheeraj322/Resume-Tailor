@@ -1,0 +1,24 @@
+# Run the whole app with one command:  docker compose up -d
+# Then open http://localhost:8000
+#
+# Requires Docker Compose v2.24+ (for the optional env_file syntax below).
+
+services:
+  app:
+    build: .
+    image: resume-tailor:latest
+    ports:
+      - "8000:8000"
+    # API keys are optional here — you can also set them in the in-app Settings
+    # UI, which persists them in the resume-data volume. If a .env exists next to
+    # this file, its vars (e.g. ANTHROPIC_API_KEY) are injected into the container.
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      # Persist the SQLite DB + generated PDFs across container restarts/rebuilds.
+      - resume-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  resume-data:
