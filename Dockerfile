@@ -28,6 +28,8 @@ RUN apt-get update \
 
 WORKDIR /app/backend
 
+RUN mkdir -p /app/data
+
 # Install Python deps first so the layer caches across code changes.
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt

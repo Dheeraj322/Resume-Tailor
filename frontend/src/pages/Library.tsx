@@ -13,9 +13,28 @@ import {
 } from "../api/client";
 import PageHeader from "../components/PageHeader";
 import PdfPreview from "../components/PdfPreview";
-import { Button, Field, Label, Modal, Spinner, Tag, TextArea, TextInput, useToast } from "../components/ui";
+import {
+  Button,
+  Field,
+  Label,
+  Modal,
+  Spinner,
+  Tag,
+  TextArea,
+  TextInput,
+  useToast,
+} from "../components/ui";
 
-const TABS = ["Header", "Summary", "Experience", "Projects", "Education", "Skills", "Custom", "Layout"] as const;
+const TABS = [
+  "Header",
+  "Summary",
+  "Experience",
+  "Projects",
+  "Education",
+  "Skills",
+  "Custom",
+  "Layout",
+] as const;
 type Tab = (typeof TABS)[number];
 
 // New library entries start with this many empty bullet fields.
@@ -79,14 +98,17 @@ function useFlip(orderKey: string) {
           el.style.transform = `translateY(${dy}px)`;
           el.getBoundingClientRect(); // force reflow
           requestAnimationFrame(() => {
-            el.style.transition = "transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1)";
+            el.style.transition =
+              "transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1)";
             el.style.transform = "";
           });
         }
       }
     });
     const snapshot = new Map<number, DOMRect>();
-    nodes.current.forEach((el, id) => snapshot.set(id, el.getBoundingClientRect()));
+    nodes.current.forEach((el, id) =>
+      snapshot.set(id, el.getBoundingClientRect()),
+    );
     prevRects.current = snapshot;
   }, [orderKey]);
 
@@ -102,25 +124,40 @@ const SECTION_DEFS: { key: string; label: string }[] = [
   { key: "skills", label: "Skills" },
   { key: "custom", label: "Custom Sections" },
 ];
-const SECTION_ID: Record<string, number> = { experience: 1, projects: 2, education: 3, skills: 4, custom: 5 };
-const SECTION_LABEL: Record<string, string> = Object.fromEntries(SECTION_DEFS.map((s) => [s.key, s.label]));
+const SECTION_ID: Record<string, number> = {
+  experience: 1,
+  projects: 2,
+  education: 3,
+  skills: 4,
+  custom: 5,
+};
+const SECTION_LABEL: Record<string, string> = Object.fromEntries(
+  SECTION_DEFS.map((s) => [s.key, s.label]),
+);
 
 type LayoutItem = { id: number; key: string; enabled: boolean };
 
 // Merge the stored layout with the known sections, preserving saved order/visibility
 // and appending any sections not yet in the stored layout.
 function normalizeLayout(raw: unknown): LayoutItem[] {
-  const stored = Array.isArray(raw) ? (raw as { key?: string; enabled?: boolean }[]) : [];
+  const stored = Array.isArray(raw)
+    ? (raw as { key?: string; enabled?: boolean }[])
+    : [];
   const seen = new Set<string>();
   const out: LayoutItem[] = [];
   for (const s of stored) {
     if (s?.key && SECTION_ID[s.key] && !seen.has(s.key)) {
-      out.push({ id: SECTION_ID[s.key], key: s.key, enabled: s.enabled !== false });
+      out.push({
+        id: SECTION_ID[s.key],
+        key: s.key,
+        enabled: s.enabled !== false,
+      });
       seen.add(s.key);
     }
   }
   for (const d of SECTION_DEFS) {
-    if (!seen.has(d.key)) out.push({ id: SECTION_ID[d.key], key: d.key, enabled: true });
+    if (!seen.has(d.key))
+      out.push({ id: SECTION_ID[d.key], key: d.key, enabled: true });
   }
   return out;
 }
@@ -147,7 +184,8 @@ function DragHandle({
 }
 
 // Drop blank bullet fields before persisting (empties are just unused rows).
-const cleanBullets = (b: string[] | undefined) => (b ?? []).filter((x) => x && x.trim());
+const cleanBullets = (b: string[] | undefined) =>
+  (b ?? []).filter((x) => x && x.trim());
 
 // Dates are stored as readable "Month YYYY" strings (what the resume renders) and
 // edited with a Month dropdown + Year field. Native <input type="month"> is NOT
@@ -155,8 +193,18 @@ const cleanBullets = (b: string[] | undefined) => (b ?? []).filter((x) => x && x
 // ("March", "2022") and legacy "YYYY-MM" so the value can round-trip without
 // being wiped mid-edit; combineMY rebuilds the stored string.
 const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 const PRESENT = "Present";
 
@@ -167,13 +215,15 @@ const parseMY = (v: string): { month: string; year: string } => {
   const s = (v || "").trim();
   const ym = s.match(/^(\d{4})-(\d{2})$/); // legacy YYYY-MM
   if (ym) return { month: MONTHS[parseInt(ym[2], 10) - 1] || "", year: ym[1] };
-  const month = MONTHS.find((mo) => new RegExp(`(^|\\s)${mo}(\\s|$)`, "i").test(s)) || "";
+  const month =
+    MONTHS.find((mo) => new RegExp(`(^|\\s)${mo}(\\s|$)`, "i").test(s)) || "";
   // Accept a partial year (1–4 digits) so the year field is typeable digit by digit.
   const year = (s.match(/(\d{1,4})/) || [])[1] || "";
   return { month, year };
 };
 
-const combineMY = (mo: string, yr: string): string => (mo && yr ? `${mo} ${yr}` : mo || yr || "");
+const combineMY = (mo: string, yr: string): string =>
+  mo && yr ? `${mo} ${yr}` : mo || yr || "";
 
 function MonthYearPicker({
   value,
@@ -208,7 +258,11 @@ function MonthYearPicker({
         placeholder="Year"
         min={1950}
         max={2100}
-        onChange={(e) => onChange(combineMY(month, e.target.value.replace(/\D/g, "").slice(0, 4)))}
+        onChange={(e) =>
+          onChange(
+            combineMY(month, e.target.value.replace(/\D/g, "").slice(0, 4)),
+          )
+        }
       />
     </div>
   );
@@ -246,19 +300,35 @@ function useDateSort(items: Dated[], resource: string, after: () => void) {
       return;
     }
     const ids = [...items]
-      .sort((a, b) => (itemRecency(b) ?? -Infinity) - (itemRecency(a) ?? -Infinity))
+      .sort(
+        (a, b) => (itemRecency(b) ?? -Infinity) - (itemRecency(a) ?? -Infinity),
+      )
       .map((i) => i.id);
     api.reorder(resource, ids).then(after);
   };
 
-  return { warn, dismiss: () => setWarn(false), sortNewest, missingCount: missing.length };
+  return {
+    warn,
+    dismiss: () => setWarn(false),
+    sortNewest,
+    missingCount: missing.length,
+  };
 }
 
-function SortWarning({ noun, count, onDismiss }: { noun: string; count: number; onDismiss: () => void }) {
+function SortWarning({
+  noun,
+  count,
+  onDismiss,
+}: {
+  noun: string;
+  count: number;
+  onDismiss: () => void;
+}) {
   return (
     <div className="card mb-3 flex items-center justify-between gap-3 border-accent/40 bg-accent-wash p-3 text-sm text-accent-deep">
       <span>
-        To sort by date, all visible {noun} must have a date — {count} {count === 1 ? "is" : "are"} missing one.
+        To sort by date, all visible {noun} must have a date — {count}{" "}
+        {count === 1 ? "is" : "are"} missing one.
       </span>
       <Button variant="outline" onClick={onDismiss} className="shrink-0">
         Continue without sorting
@@ -320,7 +390,11 @@ export default function Library() {
                 · the real LaTeX render · updates on save · all entries shown
               </span>
             </div>
-            <Button variant="outline" className="ml-auto" onClick={() => setDownloadOpen(true)}>
+            <Button
+              variant="outline"
+              className="ml-auto"
+              onClick={() => setDownloadOpen(true)}
+            >
               Download
             </Button>
           </div>
@@ -347,14 +421,14 @@ function DownloadModal({ onClose }: { onClose: () => void }) {
     return n.toLowerCase().endsWith(".pdf") ? n : `${n}.pdf`;
   })();
 
-  const browse = async () => {
-    try {
-      const { path } = await api.pickFolder();
-      if (path) setDir(path);
-    } catch (e: any) {
-      toast(e.message ?? "Could not open folder picker", "err");
-    }
-  };
+  // const browse = async () => {
+  //   try {
+  //     const { path } = await api.pickFolder();
+  //     if (path) setDir(path);
+  //   } catch (e: any) {
+  //     toast(e.message ?? "Could not open folder picker", "err");
+  //   }
+  // };
 
   const download = async () => {
     setBusy(true);
@@ -409,13 +483,18 @@ function DownloadModal({ onClose }: { onClose: () => void }) {
               Browse…
             </Button>
             {dir && (
-              <Button variant="ghost" onClick={() => setDir(null)} className="shrink-0">
+              <Button
+                variant="ghost"
+                onClick={() => setDir(null)}
+                className="shrink-0"
+              >
                 Reset
               </Button>
             )}
           </div>
           <p className="mt-1.5 font-mono text-[0.7rem] text-ink-faint">
-            Leave as default to download to your Downloads folder, or pick a folder to save there.
+            Leave as default to download to your Downloads folder, or pick a
+            folder to save there.
           </p>
         </div>
 
@@ -450,19 +529,39 @@ function HeaderPanel({ onSaved }: { onSaved?: () => void }) {
     <div className="card max-w-2xl p-5">
       <div className="grid grid-cols-2 gap-4">
         <Field label="Full name">
-          <TextInput value={c.name} onChange={(e) => set({ name: e.target.value })} placeholder="John Doe" />
+          <TextInput
+            value={c.name}
+            onChange={(e) => set({ name: e.target.value })}
+            placeholder="John Doe"
+          />
         </Field>
         <Field label="Current title">
-          <TextInput value={c.title} onChange={(e) => set({ title: e.target.value })} placeholder="e.g. Software Engineer (tailored per JD)" />
+          <TextInput
+            value={c.title}
+            onChange={(e) => set({ title: e.target.value })}
+            placeholder="e.g. Software Engineer (tailored per JD)"
+          />
         </Field>
         <Field label="Location">
-          <TextInput value={c.location} onChange={(e) => set({ location: e.target.value })} placeholder="City, Country" />
+          <TextInput
+            value={c.location}
+            onChange={(e) => set({ location: e.target.value })}
+            placeholder="City, Country"
+          />
         </Field>
         <Field label="Email">
-          <TextInput value={c.email} onChange={(e) => set({ email: e.target.value })} placeholder="you@example.com" />
+          <TextInput
+            value={c.email}
+            onChange={(e) => set({ email: e.target.value })}
+            placeholder="you@example.com"
+          />
         </Field>
         <Field label="Phone">
-          <TextInput value={c.phone} onChange={(e) => set({ phone: e.target.value })} placeholder="+1 555 000 0000" />
+          <TextInput
+            value={c.phone}
+            onChange={(e) => set({ phone: e.target.value })}
+            placeholder="+1 555 000 0000"
+          />
         </Field>
       </div>
       <div className="mt-4">
@@ -489,7 +588,12 @@ function HeaderPanel({ onSaved }: { onSaved?: () => void }) {
                   set({ links });
                 }}
               />
-              <Button variant="ghost" onClick={() => set({ links: c.links.filter((_, j) => j !== i) })}>
+              <Button
+                variant="ghost"
+                onClick={() =>
+                  set({ links: c.links.filter((_, j) => j !== i) })
+                }
+              >
                 ×
               </Button>
             </div>
@@ -603,7 +707,8 @@ function ExperiencePanel({ onSaved }: { onSaved?: () => void }) {
     <div>
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm text-ink-soft">
-          {items.length} experiences · drag <span className="font-mono">⠿</span> to reorder
+          {items.length} experiences · drag <span className="font-mono">⠿</span>{" "}
+          to reorder
         </p>
         <div className="flex gap-2">
           <Button variant="outline" onClick={sort.sortNewest}>
@@ -615,7 +720,11 @@ function ExperiencePanel({ onSaved }: { onSaved?: () => void }) {
         </div>
       </div>
       {sort.warn && (
-        <SortWarning noun="experiences" count={sort.missingCount} onDismiss={sort.dismiss} />
+        <SortWarning
+          noun="experiences"
+          count={sort.missingCount}
+          onDismiss={sort.dismiss}
+        />
       )}
       <div className="flex flex-col gap-3">
         {items.map((e) => (
@@ -629,28 +738,33 @@ function ExperiencePanel({ onSaved }: { onSaved?: () => void }) {
             } ${dnd.dragId === e.id ? "opacity-40 ring-2 ring-accent" : ""}`}
           >
             <div className="flex min-w-0 items-start gap-3">
-              <DragHandle onDragStart={() => dnd.onHandleDragStart(e.id)} onDragEnd={dnd.onDragEnd} />
+              <DragHandle
+                onDragStart={() => dnd.onHandleDragStart(e.id)}
+                onDragEnd={dnd.onDragEnd}
+              />
               <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h3 className="font-display text-lg leading-tight">{e.title}</h3>
-                {!e.enabled && <Tag>hidden</Tag>}
-              </div>
-              <p className="font-mono text-xs text-ink-faint">
-                {e.company} · {e.start}
-                {e.end && ` – ${e.end}`} · {e.location}
-              </p>
-              <ul className="mt-2 list-inside list-disc space-y-0.5 text-sm text-ink-soft">
-                {e.bullets.slice(0, 2).map((b, i) => (
-                  <li key={i} className="truncate">
-                    {b.replace(/\*\*/g, "")}
-                  </li>
-                ))}
-                {e.bullets.length > 2 && (
-                  <li className="list-none font-mono text-xs text-ink-faint">
-                    +{e.bullets.length - 2} more
-                  </li>
-                )}
-              </ul>
+                <div className="flex items-center gap-2">
+                  <h3 className="font-display text-lg leading-tight">
+                    {e.title}
+                  </h3>
+                  {!e.enabled && <Tag>hidden</Tag>}
+                </div>
+                <p className="font-mono text-xs text-ink-faint">
+                  {e.company} · {e.start}
+                  {e.end && ` – ${e.end}`} · {e.location}
+                </p>
+                <ul className="mt-2 list-inside list-disc space-y-0.5 text-sm text-ink-soft">
+                  {e.bullets.slice(0, 2).map((b, i) => (
+                    <li key={i} className="truncate">
+                      {b.replace(/\*\*/g, "")}
+                    </li>
+                  ))}
+                  {e.bullets.length > 2 && (
+                    <li className="list-none font-mono text-xs text-ink-faint">
+                      +{e.bullets.length - 2} more
+                    </li>
+                  )}
+                </ul>
               </div>
             </div>
             <div className="flex shrink-0 gap-2">
@@ -668,8 +782,15 @@ function ExperiencePanel({ onSaved }: { onSaved?: () => void }) {
         ))}
       </div>
 
-      <Modal open={!!editing} onClose={() => setEditing(null)} title={editing?.id ? "Edit experience" : "New experience"} wide>
-        {editing && <ExperienceForm value={editing} onChange={setEditing} onSave={save} />}
+      <Modal
+        open={!!editing}
+        onClose={() => setEditing(null)}
+        title={editing?.id ? "Edit experience" : "New experience"}
+        wide
+      >
+        {editing && (
+          <ExperienceForm value={editing} onChange={setEditing} onSave={save} />
+        )}
       </Modal>
     </div>
   );
@@ -690,17 +811,28 @@ function ExperienceForm({
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-4">
         <Field label="Title">
-          <TextInput value={value.title ?? ""} onChange={(e) => set({ title: e.target.value })} placeholder="Job Title" />
+          <TextInput
+            value={value.title ?? ""}
+            onChange={(e) => set({ title: e.target.value })}
+            placeholder="Job Title"
+          />
         </Field>
         <Field label="Company">
-          <TextInput value={value.company ?? ""} onChange={(e) => set({ company: e.target.value })} placeholder="Company Name" />
+          <TextInput
+            value={value.company ?? ""}
+            onChange={(e) => set({ company: e.target.value })}
+            placeholder="Company Name"
+          />
         </Field>
         <Field label="Start">
-          <MonthYearPicker value={value.start ?? ""} onChange={(v) => set({ start: v })} />
+          <MonthYearPicker
+            value={value.start ?? ""}
+            onChange={(v) => set({ start: v })}
+          />
         </Field>
         <Field label="End">
           <MonthYearPicker
-            value={isPresent ? "" : value.end ?? ""}
+            value={isPresent ? "" : (value.end ?? "")}
             disabled={isPresent}
             onChange={(v) => set({ end: v })}
           />
@@ -716,7 +848,11 @@ function ExperienceForm({
         </Field>
       </div>
       <Field label="Location">
-        <TextInput value={value.location ?? ""} onChange={(e) => set({ location: e.target.value })} placeholder="City, Country" />
+        <TextInput
+          value={value.location ?? ""}
+          onChange={(e) => set({ location: e.target.value })}
+          placeholder="City, Country"
+        />
       </Field>
       <Field label="Summary (optional) — one line of context shown under the header; leave blank to omit">
         <TextArea
@@ -726,15 +862,28 @@ function ExperienceForm({
           placeholder="e.g. A global AI company serving 15+ industries, specializing in custom software and automation."
         />
       </Field>
-      <BulletField bullets={value.bullets ?? []} onChange={(bullets) => set({ bullets })} />
-      <Button variant="primary" className="self-end" onClick={() => onSave(value)}>
+      <BulletField
+        bullets={value.bullets ?? []}
+        onChange={(bullets) => set({ bullets })}
+      />
+      <Button
+        variant="primary"
+        className="self-end"
+        onClick={() => onSave(value)}
+      >
         Save
       </Button>
     </div>
   );
 }
 
-function BulletField({ bullets, onChange }: { bullets: string[]; onChange: (b: string[]) => void }) {
+function BulletField({
+  bullets,
+  onChange,
+}: {
+  bullets: string[];
+  onChange: (b: string[]) => void;
+}) {
   const list = bullets.length ? bullets : [""];
   const setAt = (i: number, val: string) => {
     const next = [...list];
@@ -742,7 +891,8 @@ function BulletField({ bullets, onChange }: { bullets: string[]; onChange: (b: s
     onChange(next);
   };
   const addBullet = () => onChange([...list, ""]);
-  const removeBullet = () => onChange(list.slice(0, Math.max(1, list.length - 1)));
+  const removeBullet = () =>
+    onChange(list.slice(0, Math.max(1, list.length - 1)));
 
   return (
     <div>
@@ -767,7 +917,12 @@ function BulletField({ bullets, onChange }: { bullets: string[]; onChange: (b: s
         <Button type="button" variant="outline" onClick={addBullet}>
           + Add bullet
         </Button>
-        <Button type="button" variant="ghost" onClick={removeBullet} disabled={list.length <= 1}>
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={removeBullet}
+          disabled={list.length <= 1}
+        >
           − Remove bullet
         </Button>
       </div>
@@ -807,7 +962,8 @@ function ProjectPanel({ onSaved }: { onSaved?: () => void }) {
     <div>
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm text-ink-soft">
-          {items.length} projects · drag <span className="font-mono">⠿</span> to reorder
+          {items.length} projects · drag <span className="font-mono">⠿</span> to
+          reorder
         </p>
         <div className="flex gap-2">
           <Button variant="outline" onClick={sort.sortNewest}>
@@ -815,13 +971,26 @@ function ProjectPanel({ onSaved }: { onSaved?: () => void }) {
           </Button>
           <Button
             variant="primary"
-            onClick={() => setEditing({ title: "", start: "", end: "", bullets: [...DEFAULT_BULLETS] })}
+            onClick={() =>
+              setEditing({
+                title: "",
+                start: "",
+                end: "",
+                bullets: [...DEFAULT_BULLETS],
+              })
+            }
           >
             + Add project
           </Button>
         </div>
       </div>
-      {sort.warn && <SortWarning noun="projects" count={sort.missingCount} onDismiss={sort.dismiss} />}
+      {sort.warn && (
+        <SortWarning
+          noun="projects"
+          count={sort.missingCount}
+          onDismiss={sort.dismiss}
+        />
+      )}
       <div className="flex flex-col gap-3">
         {items.map((p) => (
           <div
@@ -834,14 +1003,20 @@ function ProjectPanel({ onSaved }: { onSaved?: () => void }) {
             } ${dnd.dragId === p.id ? "opacity-40 ring-2 ring-accent" : ""}`}
           >
             <div className="flex min-w-0 items-start gap-3">
-              <DragHandle onDragStart={() => dnd.onHandleDragStart(p.id)} onDragEnd={dnd.onDragEnd} />
+              <DragHandle
+                onDragStart={() => dnd.onHandleDragStart(p.id)}
+                onDragEnd={dnd.onDragEnd}
+              />
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-display text-lg leading-tight">{p.title}</h3>
+                  <h3 className="font-display text-lg leading-tight">
+                    {p.title}
+                  </h3>
                   {!p.enabled && <Tag>hidden</Tag>}
                 </div>
                 <p className="mt-1 font-mono text-xs text-ink-faint">
-                  {[p.start, p.end].filter(Boolean).join(" – ") || "no date"} · {p.bullets.length} bullets
+                  {[p.start, p.end].filter(Boolean).join(" – ") || "no date"} ·{" "}
+                  {p.bullets.length} bullets
                 </p>
               </div>
             </div>
@@ -875,11 +1050,22 @@ function ProjectPanel({ onSaved }: { onSaved?: () => void }) {
           </div>
         ))}
       </div>
-      <Modal open={!!editing} onClose={() => setEditing(null)} title={editing?.id ? "Edit project" : "New project"} wide>
+      <Modal
+        open={!!editing}
+        onClose={() => setEditing(null)}
+        title={editing?.id ? "Edit project" : "New project"}
+        wide
+      >
         {editing && (
           <div className="flex flex-col gap-4">
             <Field label="Title">
-              <TextInput value={editing.title ?? ""} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Project Name" />
+              <TextInput
+                value={editing.title ?? ""}
+                onChange={(e) =>
+                  setEditing({ ...editing, title: e.target.value })
+                }
+                placeholder="Project Name"
+              />
             </Field>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Start (optional)">
@@ -890,7 +1076,9 @@ function ProjectPanel({ onSaved }: { onSaved?: () => void }) {
               </Field>
               <Field label="End (optional)">
                 <MonthYearPicker
-                  value={(editing.end ?? "") === PRESENT ? "" : editing.end ?? ""}
+                  value={
+                    (editing.end ?? "") === PRESENT ? "" : (editing.end ?? "")
+                  }
                   disabled={(editing.end ?? "") === PRESENT}
                   onChange={(v) => setEditing({ ...editing, end: v })}
                 />
@@ -898,15 +1086,27 @@ function ProjectPanel({ onSaved }: { onSaved?: () => void }) {
                   <input
                     type="checkbox"
                     checked={(editing.end ?? "") === PRESENT}
-                    onChange={(e) => setEditing({ ...editing, end: e.target.checked ? PRESENT : "" })}
+                    onChange={(e) =>
+                      setEditing({
+                        ...editing,
+                        end: e.target.checked ? PRESENT : "",
+                      })
+                    }
                     className="accent-accent"
                   />
                   Ongoing (Present)
                 </label>
               </Field>
             </div>
-            <BulletField bullets={editing.bullets ?? []} onChange={(bullets) => setEditing({ ...editing, bullets })} />
-            <Button variant="primary" className="self-end" onClick={() => save(editing)}>
+            <BulletField
+              bullets={editing.bullets ?? []}
+              onChange={(bullets) => setEditing({ ...editing, bullets })}
+            />
+            <Button
+              variant="primary"
+              className="self-end"
+              onClick={() => save(editing)}
+            >
               Save
             </Button>
           </div>
@@ -941,9 +1141,13 @@ function EducationPanel({ onSaved }: { onSaved?: () => void }) {
     <div>
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm text-ink-soft">
-          {items.length} entries · drag <span className="font-mono">⠿</span> to reorder
+          {items.length} entries · drag <span className="font-mono">⠿</span> to
+          reorder
         </p>
-        <Button variant="primary" onClick={() => setEditing({ degree: "", institution: "" })}>
+        <Button
+          variant="primary"
+          onClick={() => setEditing({ degree: "", institution: "" })}
+        >
           + Add education
         </Button>
       </div>
@@ -959,13 +1163,20 @@ function EducationPanel({ onSaved }: { onSaved?: () => void }) {
             } ${dnd.dragId === e.id ? "opacity-40 ring-2 ring-accent" : ""}`}
           >
             <div className="flex items-start gap-3">
-              <DragHandle onDragStart={() => dnd.onHandleDragStart(e.id)} onDragEnd={dnd.onDragEnd} />
+              <DragHandle
+                onDragStart={() => dnd.onHandleDragStart(e.id)}
+                onDragEnd={dnd.onDragEnd}
+              />
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-display text-lg leading-tight">{e.degree}</h3>
+                  <h3 className="font-display text-lg leading-tight">
+                    {e.degree}
+                  </h3>
                   {!e.enabled && <Tag>hidden</Tag>}
                 </div>
-                <p className="font-mono text-xs text-ink-faint">{e.institution}</p>
+                <p className="font-mono text-xs text-ink-faint">
+                  {e.institution}
+                </p>
                 <p className="mt-1 text-sm text-ink-soft">
                   {e.grade} {e.note && `· ${e.note}`}
                 </p>
@@ -975,7 +1186,10 @@ function EducationPanel({ onSaved }: { onSaved?: () => void }) {
               <Button
                 variant="outline"
                 onClick={async () => {
-                  await api.updateEducation(e.id, { ...e, enabled: !e.enabled });
+                  await api.updateEducation(e.id, {
+                    ...e,
+                    enabled: !e.enabled,
+                  });
                   await load();
                   onSaved?.();
                 }}
@@ -1001,26 +1215,54 @@ function EducationPanel({ onSaved }: { onSaved?: () => void }) {
           </div>
         ))}
       </div>
-      <Modal open={!!editing} onClose={() => setEditing(null)} title={editing?.id ? "Edit education" : "New education"}>
+      <Modal
+        open={!!editing}
+        onClose={() => setEditing(null)}
+        title={editing?.id ? "Edit education" : "New education"}
+      >
         {editing && (
           <div className="flex flex-col gap-4">
             <Field label="Degree">
-              <TextInput value={editing.degree ?? ""} onChange={(e) => setEditing({ ...editing, degree: e.target.value })} placeholder="Degree, Field of Study" />
+              <TextInput
+                value={editing.degree ?? ""}
+                onChange={(e) =>
+                  setEditing({ ...editing, degree: e.target.value })
+                }
+                placeholder="Degree, Field of Study"
+              />
             </Field>
             <Field label="Institution">
               <TextInput
                 value={editing.institution ?? ""}
-                onChange={(e) => setEditing({ ...editing, institution: e.target.value })}
+                onChange={(e) =>
+                  setEditing({ ...editing, institution: e.target.value })
+                }
                 placeholder="Institution Name"
               />
             </Field>
             <Field label="Grade / honors">
-              <TextInput value={editing.grade ?? ""} onChange={(e) => setEditing({ ...editing, grade: e.target.value })} placeholder="Optional — e.g. GPA 3.9 / 4.0 or honors" />
+              <TextInput
+                value={editing.grade ?? ""}
+                onChange={(e) =>
+                  setEditing({ ...editing, grade: e.target.value })
+                }
+                placeholder="Optional — e.g. GPA 3.9 / 4.0 or honors"
+              />
             </Field>
             <Field label="Note">
-              <TextInput value={editing.note ?? ""} onChange={(e) => setEditing({ ...editing, note: e.target.value })} placeholder="Optional — e.g. relevant coursework" />
+              <TextInput
+                value={editing.note ?? ""}
+                onChange={(e) =>
+                  setEditing({ ...editing, note: e.target.value })
+                }
+                placeholder="Optional — e.g. relevant coursework"
+              />
             </Field>
-            <Button variant="primary" className="self-end" onClick={() => save(editing)}>
+            <Button
+              variant="primary"
+              className="self-end"
+              onClick={() => save(editing)}
+            >
               Save
             </Button>
           </div>
@@ -1037,10 +1279,12 @@ function SkillsPanel({ onSaved }: { onSaved?: () => void }) {
   const [required, setRequired] = useState<string[]>([]);
   const [reqInput, setReqInput] = useState("");
   const load = () =>
-    Promise.all([api.listSkillCategories(), api.getRequiredSkills()]).then(([c, r]) => {
-      setCats(c);
-      setRequired(r);
-    });
+    Promise.all([api.listSkillCategories(), api.getRequiredSkills()]).then(
+      ([c, r]) => {
+        setCats(c);
+        setRequired(r);
+      },
+    );
   useEffect(() => {
     load();
   }, []);
@@ -1071,11 +1315,20 @@ function SkillsPanel({ onSaved }: { onSaved?: () => void }) {
         </div>
         <div className="flex flex-col gap-3">
           {cats.map((c) => (
-            <div key={c.id} className={`card p-4 ${c.enabled ? "" : "opacity-55"}`}>
+            <div
+              key={c.id}
+              className={`card p-4 ${c.enabled ? "" : "opacity-55"}`}
+            >
               <div className="mb-2 flex items-center gap-2">
                 <TextInput
                   value={c.name}
-                  onChange={(e) => setCats((cs) => cs.map((x) => (x.id === c.id ? { ...x, name: e.target.value } : x)))}
+                  onChange={(e) =>
+                    setCats((cs) =>
+                      cs.map((x) =>
+                        x.id === c.id ? { ...x, name: e.target.value } : x,
+                      ),
+                    )
+                  }
                   className="max-w-xs font-display"
                 />
                 <Button variant="primary" onClick={() => saveCat(c)}>
@@ -1111,8 +1364,16 @@ function SkillsPanel({ onSaved }: { onSaved?: () => void }) {
                 onChange={(e) =>
                   setCats((cs) =>
                     cs.map((x) =>
-                      x.id === c.id ? { ...x, skills: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) } : x
-                    )
+                      x.id === c.id
+                        ? {
+                            ...x,
+                            skills: e.target.value
+                              .split(",")
+                              .map((s) => s.trim())
+                              .filter(Boolean),
+                          }
+                        : x,
+                    ),
                   )
                 }
                 className="font-mono text-[0.78rem]"
@@ -1131,7 +1392,11 @@ function SkillsPanel({ onSaved }: { onSaved?: () => void }) {
           </p>
           <div className="mb-3 flex flex-wrap gap-2">
             {required.map((s) => (
-              <Tag key={s} tone="accent" onRemove={() => saveRequired(required.filter((x) => x !== s))}>
+              <Tag
+                key={s}
+                tone="accent"
+                onRemove={() => saveRequired(required.filter((x) => x !== s))}
+              >
                 {s}
               </Tag>
             ))}
@@ -1169,7 +1434,10 @@ function CustomPanel({ onSaved }: { onSaved?: () => void }) {
   const save = async (c: Partial<CustomSection>) => {
     const payload = {
       ...c,
-      entries: (c.entries ?? []).map((en) => ({ ...en, bullets: cleanBullets(en.bullets) })),
+      entries: (c.entries ?? []).map((en) => ({
+        ...en,
+        bullets: cleanBullets(en.bullets),
+      })),
     };
     if (payload.id) await api.updateCustomSection(payload.id, payload);
     else await api.createCustomSection(payload);
@@ -1186,26 +1454,48 @@ function CustomPanel({ onSaved }: { onSaved?: () => void }) {
         </p>
         <Button
           variant="primary"
-          onClick={() => setEditing({ title: "", entries: [{ heading: "", meta: "", bullets: [...DEFAULT_BULLETS] }], enabled: true })}
+          onClick={() =>
+            setEditing({
+              title: "",
+              entries: [
+                { heading: "", meta: "", bullets: [...DEFAULT_BULLETS] },
+              ],
+              enabled: true,
+            })
+          }
         >
           + Add section
         </Button>
       </div>
       <div className="flex flex-col gap-3">
         {items.map((c) => (
-          <div key={c.id} className="card flex items-start justify-between gap-4 p-4">
+          <div
+            key={c.id}
+            className="card flex items-start justify-between gap-4 p-4"
+          >
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-display text-lg leading-tight">{c.title}</h3>
-                {c.enabled ? <Tag tone="pine">on resume</Tag> : <Tag>hidden</Tag>}
+                <h3 className="font-display text-lg leading-tight">
+                  {c.title}
+                </h3>
+                {c.enabled ? (
+                  <Tag tone="pine">on resume</Tag>
+                ) : (
+                  <Tag>hidden</Tag>
+                )}
               </div>
-              <p className="mt-1 text-sm text-ink-soft">{c.entries.length} entr(y/ies)</p>
+              <p className="mt-1 text-sm text-ink-soft">
+                {c.entries.length} entr(y/ies)
+              </p>
             </div>
             <div className="flex shrink-0 gap-2">
               <Button
                 variant="outline"
                 onClick={async () => {
-                  await api.updateCustomSection(c.id, { ...c, enabled: !c.enabled });
+                  await api.updateCustomSection(c.id, {
+                    ...c,
+                    enabled: !c.enabled,
+                  });
                   await load();
                   onSaved?.();
                 }}
@@ -1231,11 +1521,22 @@ function CustomPanel({ onSaved }: { onSaved?: () => void }) {
           </div>
         ))}
       </div>
-      <Modal open={!!editing} onClose={() => setEditing(null)} title={editing?.id ? "Edit section" : "New section"} wide>
+      <Modal
+        open={!!editing}
+        onClose={() => setEditing(null)}
+        title={editing?.id ? "Edit section" : "New section"}
+        wide
+      >
         {editing && (
           <div className="flex flex-col gap-4">
             <Field label="Section title">
-              <TextInput value={editing.title ?? ""} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="e.g. Publications, Awards, Certifications" />
+              <TextInput
+                value={editing.title ?? ""}
+                onChange={(e) =>
+                  setEditing({ ...editing, title: e.target.value })
+                }
+                placeholder="e.g. Publications, Awards, Certifications"
+              />
             </Field>
             {(editing.entries ?? []).map((entry, i) => (
               <div key={i} className="card bg-paper-deep/40 p-3">
@@ -1279,12 +1580,22 @@ function CustomPanel({ onSaved }: { onSaved?: () => void }) {
               variant="outline"
               className="self-start"
               onClick={() =>
-                setEditing({ ...editing, entries: [...(editing.entries ?? []), { heading: "", meta: "", bullets: [...DEFAULT_BULLETS] }] })
+                setEditing({
+                  ...editing,
+                  entries: [
+                    ...(editing.entries ?? []),
+                    { heading: "", meta: "", bullets: [...DEFAULT_BULLETS] },
+                  ],
+                })
               }
             >
               + Add entry
             </Button>
-            <Button variant="primary" className="self-end" onClick={() => save(editing)}>
+            <Button
+              variant="primary"
+              className="self-end"
+              onClick={() => save(editing)}
+            >
               Save section
             </Button>
           </div>
@@ -1310,7 +1621,9 @@ function LayoutPanel({ onSaved }: { onSaved?: () => void }) {
     setItems(next);
     if (!profile) return;
     const section_layout = next.map(({ key, enabled }) => ({ key, enabled }));
-    const updated = await api.updateProfile({ settings: { ...(profile.settings ?? {}), section_layout } });
+    const updated = await api.updateProfile({
+      settings: { ...(profile.settings ?? {}), section_layout },
+    });
     setProfile(updated);
     onSaved?.();
   };
@@ -1324,13 +1637,16 @@ function LayoutPanel({ onSaved }: { onSaved?: () => void }) {
   if (!profile) return <Spinner label="Loading…" />;
 
   const toggle = (it: LayoutItem) =>
-    persist(items.map((x) => (x.id === it.id ? { ...x, enabled: !x.enabled } : x)));
+    persist(
+      items.map((x) => (x.id === it.id ? { ...x, enabled: !x.enabled } : x)),
+    );
 
   return (
     <div className="max-w-2xl">
       <p className="mb-4 text-sm text-ink-soft">
-        Drag <span className="font-mono">⠿</span> to reorder resume sections, or hide ones you don't
-        want. Header and Summary always stay pinned at the top.
+        Drag <span className="font-mono">⠿</span> to reorder resume sections, or
+        hide ones you don't want. Header and Summary always stay pinned at the
+        top.
       </p>
       <div className="flex flex-col gap-3">
         {items.map((it) => (
@@ -1344,8 +1660,13 @@ function LayoutPanel({ onSaved }: { onSaved?: () => void }) {
             } ${dnd.dragId === it.id ? "opacity-40 ring-2 ring-accent" : ""}`}
           >
             <div className="flex items-center gap-3">
-              <DragHandle onDragStart={() => dnd.onHandleDragStart(it.id)} onDragEnd={dnd.onDragEnd} />
-              <h3 className="font-display text-lg leading-tight">{SECTION_LABEL[it.key]}</h3>
+              <DragHandle
+                onDragStart={() => dnd.onHandleDragStart(it.id)}
+                onDragEnd={dnd.onDragEnd}
+              />
+              <h3 className="font-display text-lg leading-tight">
+                {SECTION_LABEL[it.key]}
+              </h3>
               {!it.enabled && <Tag>hidden</Tag>}
             </div>
             <Button variant="outline" onClick={() => toggle(it)}>
@@ -1355,7 +1676,11 @@ function LayoutPanel({ onSaved }: { onSaved?: () => void }) {
         ))}
       </div>
       <p className="mt-4 font-mono text-[0.7rem] text-ink-faint">
-        Header · Summary · {items.filter((i) => i.enabled).map((i) => SECTION_LABEL[i.key]).join(" · ") || "(no sections shown)"}
+        Header · Summary ·{" "}
+        {items
+          .filter((i) => i.enabled)
+          .map((i) => SECTION_LABEL[i.key])
+          .join(" · ") || "(no sections shown)"}
       </p>
     </div>
   );

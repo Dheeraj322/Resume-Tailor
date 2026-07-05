@@ -174,10 +174,15 @@ export class ApiError extends Error {
   }
 }
 
-async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
+async function req<T>(
+  method: string,
+  path: string,
+  body?: unknown,
+): Promise<T> {
   const res = await fetch(path, {
     method,
-    headers: body !== undefined ? { "Content-Type": "application/json" } : undefined,
+    headers:
+      body !== undefined ? { "Content-Type": "application/json" } : undefined,
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
   if (!res.ok) {
@@ -197,7 +202,8 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
 export const api = {
   // profile
   getProfile: () => req<Profile>("GET", "/api/profile"),
-  updateProfile: (p: Partial<Profile>) => req<Profile>("PUT", "/api/profile", p),
+  updateProfile: (p: Partial<Profile>) =>
+    req<Profile>("PUT", "/api/profile", p),
   getContact: () => req<Contact>("GET", "/api/contact"),
   updateContact: (c: Contact) => req<Contact>("PUT", "/api/contact", c),
   getSummary: () => req<Summary>("GET", "/api/summary"),
@@ -205,28 +211,35 @@ export const api = {
 
   // library
   listExperiences: () => req<Experience[]>("GET", "/api/experiences"),
-  createExperience: (e: Partial<Experience>) => req<Experience>("POST", "/api/experiences", e),
+  createExperience: (e: Partial<Experience>) =>
+    req<Experience>("POST", "/api/experiences", e),
   updateExperience: (id: number, e: Partial<Experience>) =>
     req<Experience>("PUT", `/api/experiences/${id}`, e),
-  deleteExperience: (id: number) => req<void>("DELETE", `/api/experiences/${id}`),
+  deleteExperience: (id: number) =>
+    req<void>("DELETE", `/api/experiences/${id}`),
 
   listProjects: () => req<Project[]>("GET", "/api/projects"),
-  createProject: (p: Partial<Project>) => req<Project>("POST", "/api/projects", p),
-  updateProject: (id: number, p: Partial<Project>) => req<Project>("PUT", `/api/projects/${id}`, p),
+  createProject: (p: Partial<Project>) =>
+    req<Project>("POST", "/api/projects", p),
+  updateProject: (id: number, p: Partial<Project>) =>
+    req<Project>("PUT", `/api/projects/${id}`, p),
   deleteProject: (id: number) => req<void>("DELETE", `/api/projects/${id}`),
 
   listEducation: () => req<Education[]>("GET", "/api/education"),
-  createEducation: (e: Partial<Education>) => req<Education>("POST", "/api/education", e),
+  createEducation: (e: Partial<Education>) =>
+    req<Education>("POST", "/api/education", e),
   updateEducation: (id: number, e: Partial<Education>) =>
     req<Education>("PUT", `/api/education/${id}`, e),
   deleteEducation: (id: number) => req<void>("DELETE", `/api/education/${id}`),
 
-  listSkillCategories: () => req<SkillCategory[]>("GET", "/api/skill-categories"),
+  listSkillCategories: () =>
+    req<SkillCategory[]>("GET", "/api/skill-categories"),
   createSkillCategory: (c: Partial<SkillCategory>) =>
     req<SkillCategory>("POST", "/api/skill-categories", c),
   updateSkillCategory: (id: number, c: Partial<SkillCategory>) =>
     req<SkillCategory>("PUT", `/api/skill-categories/${id}`, c),
-  deleteSkillCategory: (id: number) => req<void>("DELETE", `/api/skill-categories/${id}`),
+  deleteSkillCategory: (id: number) =>
+    req<void>("DELETE", `/api/skill-categories/${id}`),
 
   getRequiredSkills: () => req<string[]>("GET", "/api/required-skills"),
   setRequiredSkills: (skills: string[]) =>
@@ -241,42 +254,54 @@ export const api = {
     req<CustomSection>("POST", "/api/custom-sections", c),
   updateCustomSection: (id: number, c: Partial<CustomSection>) =>
     req<CustomSection>("PUT", `/api/custom-sections/${id}`, c),
-  deleteCustomSection: (id: number) => req<void>("DELETE", `/api/custom-sections/${id}`),
+  deleteCustomSection: (id: number) =>
+    req<void>("DELETE", `/api/custom-sections/${id}`),
 
   getDefaultPrompt: () =>
     req<{ prompt_text: string }>("GET", "/api/profile/default-prompt"),
 
-  pickFolder: () => req<{ path: string | null }>("POST", "/api/system/pick-folder"),
+  // pickFolder: () => req<{ path: string | null }>("POST", "/api/system/pick-folder"),
 
   savePreview: (dir: string, filename: string) =>
     req<{ path: string }>("POST", "/api/preview/save", { dir, filename }),
 
   // onboarding
-  getQuestions: () => req<{ questions: Question[] }>("GET", "/api/onboarding/questions"),
+  getQuestions: () =>
+    req<{ questions: Question[] }>("GET", "/api/onboarding/questions"),
   draftProfile: (answers: Record<string, any>, existing_prompt?: string) =>
     req<{ prompt_text: string; settings: Record<string, any> }>(
       "POST",
       "/api/onboarding/draft",
-      { answers, existing_prompt }
+      { answers, existing_prompt },
     ),
 
   // llm config
   llmStatus: () => req<LLMStatus>("GET", "/api/llm-status"),
   getLlmConfig: () => req<LLMConfig>("GET", "/api/llm-config"),
-  updateLlmConfig: (c: LLMConfigUpdate) => req<LLMConfig>("PUT", "/api/llm-config", c),
+  updateLlmConfig: (c: LLMConfigUpdate) =>
+    req<LLMConfig>("PUT", "/api/llm-config", c),
   testLlmConfig: () => req<LLMTestResult>("POST", "/api/llm-config/test"),
 
   // tailor + compile
   tailor: (jd: string, page_limit?: number, optimize_skills?: boolean) =>
-    req<TailorResponse>("POST", "/api/tailor", { jd, page_limit, optimize_skills }),
+    req<TailorResponse>("POST", "/api/tailor", {
+      jd,
+      page_limit,
+      optimize_skills,
+    }),
   compile: (appId: number, decisions: Decisions, page_limit?: number) =>
-    req<CompileResponse>("POST", `/api/applications/${appId}/compile`, { decisions, page_limit }),
+    req<CompileResponse>("POST", `/api/applications/${appId}/compile`, {
+      decisions,
+      page_limit,
+    }),
 
   // applications
   listApplications: () => req<Application[]>("GET", "/api/applications"),
-  getApplication: (id: number) => req<Application>("GET", `/api/applications/${id}`),
+  getApplication: (id: number) =>
+    req<Application>("GET", `/api/applications/${id}`),
   // Soft delete → moves to the recycle bin (restorable).
-  deleteApplication: (id: number) => req<void>("DELETE", `/api/applications/${id}`),
+  deleteApplication: (id: number) =>
+    req<void>("DELETE", `/api/applications/${id}`),
   // Recycle bin
   listTrash: () => req<Application[]>("GET", "/api/applications/trash"),
   restoreApplication: (id: number) =>

@@ -7,7 +7,14 @@ import {
   type Profile,
 } from "../api/client";
 import PageHeader from "../components/PageHeader";
-import { Button, Field, Spinner, Tag, TextInput, useToast } from "../components/ui";
+import {
+  Button,
+  Field,
+  Spinner,
+  Tag,
+  TextInput,
+  useToast,
+} from "../components/ui";
 
 export default function Settings() {
   const toast = useToast();
@@ -25,14 +32,14 @@ export default function Settings() {
   const setSetting = (k: string, v: any) =>
     setProfile({ ...profile, settings: { ...profile.settings, [k]: v } });
 
-  const browseExportDir = async () => {
-    try {
-      const { path } = await api.pickFolder();
-      if (path) setSetting("export_dir", path);
-    } catch (e: any) {
-      toast(e.message ?? "Could not open folder picker", "err");
-    }
-  };
+  // const browseExportDir = async () => {
+  //   try {
+  //     const { path } = await api.pickFolder();
+  //     if (path) setSetting("export_dir", path);
+  //   } catch (e: any) {
+  //     toast(e.message ?? "Could not open folder picker", "err");
+  //   }
+  // };
 
   return (
     <div>
@@ -50,13 +57,20 @@ export default function Settings() {
           <h3 className="mb-4 font-display text-lg">Defaults</h3>
           <div className="flex flex-col gap-4">
             <Field label="Candidate name">
-              <TextInput value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} />
+              <TextInput
+                value={profile.name}
+                onChange={(e) =>
+                  setProfile({ ...profile, name: e.target.value })
+                }
+              />
             </Field>
             <Field label="Default page limit">
               <TextInput
                 type="number"
                 value={profile.settings.page_limit ?? 1}
-                onChange={(e) => setSetting("page_limit", Number(e.target.value))}
+                onChange={(e) =>
+                  setSetting("page_limit", Number(e.target.value))
+                }
               />
             </Field>
             <div className="grid grid-cols-2 gap-4">
@@ -65,7 +79,12 @@ export default function Settings() {
                   type="number"
                   min={1}
                   value={profile.settings.num_experiences ?? 5}
-                  onChange={(e) => setSetting("num_experiences", Math.max(1, Number(e.target.value)))}
+                  onChange={(e) =>
+                    setSetting(
+                      "num_experiences",
+                      Math.max(1, Number(e.target.value)),
+                    )
+                  }
                 />
               </Field>
               <Field label="Projects per resume">
@@ -73,12 +92,18 @@ export default function Settings() {
                   type="number"
                   min={0}
                   value={profile.settings.num_projects ?? 1}
-                  onChange={(e) => setSetting("num_projects", Math.max(0, Number(e.target.value)))}
+                  onChange={(e) =>
+                    setSetting(
+                      "num_projects",
+                      Math.max(0, Number(e.target.value)),
+                    )
+                  }
                 />
               </Field>
             </div>
             <p className="-mt-1 font-mono text-[0.7rem] text-ink-faint">
-              The LLM selects exactly this many; in Tailor they're the upper limit you can deselect from.
+              The LLM selects exactly this many; in Tailor they're the upper
+              limit you can deselect from.
             </p>
             <Field label="File-name format">
               <TextInput
@@ -89,7 +114,7 @@ export default function Settings() {
             <p className="-mt-1 font-mono text-[0.7rem] text-ink-faint">
               placeholders: {"{name}"} {"{org}"} {"{role}"}
             </p>
-            <Field label="Upload folder (flat copy)">
+            {/* <Field label="Upload folder (flat copy)">
               <div className="flex gap-2">
                 <TextInput
                   value={profile.settings.export_dir ?? ""}
@@ -110,10 +135,11 @@ export default function Settings() {
                   </Button>
                 )}
               </div>
-            </Field>
+            </Field> */}
             <p className="-mt-1 font-mono text-[0.7rem] text-ink-faint">
-              A copy of each compiled resume is also dropped here, flat (no &lt;Org&gt;/ subfolder),
-              so you can grab the latest to upload. Leave blank to skip.
+              A copy of each compiled resume is also dropped here, flat (no
+              &lt;Org&gt;/ subfolder), so you can grab the latest to upload.
+              Leave blank to skip.
             </p>
             <Button variant="primary" onClick={saveProfile}>
               Save defaults
@@ -159,7 +185,9 @@ function LLMPanel() {
   }, []);
   if (!cfg) return <Spinner label="Loading…" />;
 
-  const preset: LLMProviderPreset | undefined = cfg.presets.find((p) => p.id === provider);
+  const preset: LLMProviderPreset | undefined = cfg.presets.find(
+    (p) => p.id === provider,
+  );
 
   const onProviderChange = (id: string) => {
     setProvider(id);
@@ -216,7 +244,11 @@ function LLMPanel() {
 
       <div className="flex flex-col gap-4">
         <Field label="Provider">
-          <select className={selectClass} value={provider} onChange={(e) => onProviderChange(e.target.value)}>
+          <select
+            className={selectClass}
+            value={provider}
+            onChange={(e) => onProviderChange(e.target.value)}
+          >
             {cfg.presets.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.label}
@@ -245,18 +277,16 @@ function LLMPanel() {
               </Field>
             )}
 
-            <Field
-              label={
-                preset?.needs_key
-                  ? "API key"
-                  : "API key (optional)"
-              }
-            >
+            <Field label={preset?.needs_key ? "API key" : "API key (optional)"}>
               <TextInput
                 type="password"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder={keyKnown ? "•••••••• (saved — leave blank to keep)" : "Paste your API key"}
+                placeholder={
+                  keyKnown
+                    ? "•••••••• (saved — leave blank to keep)"
+                    : "Paste your API key"
+                }
               />
             </Field>
             {preset && !preset.needs_key && (
@@ -276,7 +306,9 @@ function LLMPanel() {
         <div className="border-t border-line pt-3 text-xs leading-relaxed text-ink-soft">
           <Row label="Active model">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs">{cfg.active_model ?? "—"}</span>
+              <span className="font-mono text-xs">
+                {cfg.active_model ?? "—"}
+              </span>
               <Button variant="outline" onClick={runTest} disabled={testing}>
                 {testing ? <Spinner label="Testing…" /> : "Test connection"}
               </Button>
@@ -297,9 +329,10 @@ function LLMPanel() {
             <LatexStatus />
           </Row>
           <p className="mt-3 text-[0.72rem] text-ink-faint">
-            Works with Claude, Groq, Ollama, OpenAI, OpenRouter, or any OpenAI-compatible endpoint
-            (LM&nbsp;Studio, vLLM, a gateway). Keys are stored locally in this app's database; you can
-            also leave the provider on “Auto-detect” and set keys via environment variables.
+            Works with Claude, Groq, Ollama, OpenAI, OpenRouter, or any
+            OpenAI-compatible endpoint (LM&nbsp;Studio, vLLM, a gateway). Keys
+            are stored locally in this app's database; you can also leave the
+            provider on “Auto-detect” and set keys via environment variables.
           </p>
         </div>
       </div>
@@ -319,7 +352,13 @@ function LatexStatus() {
   );
 }
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+function Row({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex items-center justify-between border-b border-line py-2.5 last:border-0">
       <span className="text-sm text-ink-soft">{label}</span>

@@ -6,7 +6,7 @@
 services:
   app:
     build: .
-    image: resume-tailor:latest
+    image: resume-tailor:local-test
     ports:
       - "8000:8000"
     # API keys are optional here — you can also set them in the in-app Settings
@@ -17,8 +17,5 @@ services:
         required: false
     volumes:
       # Persist the SQLite DB + generated PDFs across container restarts/rebuilds.
-      - resume-data:/app/data
+      - ${RESUME_DATA_DIR:-./data}:/app/data
     restart: unless-stopped
-
-volumes:
-  resume-data:
